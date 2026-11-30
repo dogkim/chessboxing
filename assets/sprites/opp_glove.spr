@@ -1,0 +1,20 @@
+# 상대 글러브. 확대해서 날아오는 펀치로도 쓴다
+# 임시 그림 (B3, B7에서 조금 다듬음)
+size 12 12
+pal K 16 52
+pal G side side
+pal g shadow shadow
+pal W 255 224
+rows
+....KKKK
+..KKGGGGKK
+.KGWWGGGGGK
+.KWWGGGGGGK
+KGWGGGGgGGGK
+KGGGGGGGgGgK
+KGGGGGGGgggK
+KGGGGGGggggK
+.KGGGGGgggK
+.KGGGGggggK
+..KKGgggKK
+....KKKK

@@ -1,0 +1,13 @@
+# 맞았을 때 별
+# 임시 그림 (B3, B7에서 조금 다듬음)
+size 7 7
+pal Y 220 220
+pal W 231 231
+rows
+...Y
+...Y
+..YWY
+YYWWWYY
+..YWY
+...Y
+...Y

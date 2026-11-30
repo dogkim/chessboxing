@@ -1,0 +1,13 @@
+# build
+build/
+*.o
+
+# 게임이 실행 폴더에 남기는 재접속 토큰 (client/rejoin.c)
+.chessboxing_tokens
+
+
+# editor
+.vscode/
+*.swp
+
+.DS_Store
