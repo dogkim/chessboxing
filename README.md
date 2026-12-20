@@ -6,15 +6,38 @@
 
 ELEC462 시스템 프로그래밍 22팀 한판더해: 김준석(서버, 네트워크, 클라이언트 메인), 김도균(체스, 렌더링), 진상현(복싱, 오디오)
 
+![두 플레이어의 대전 화면](screenshots/demo.gif)
+
+왼쪽은 빨강, 오른쪽은 파랑 플레이어의 화면입니다. (체스 시간을 줄여서 찍음)
+
+## 주요 기능
+
+| 기능 | 설명 | 핵심 기술 |
+|---|---|---|
+| 흔들림, 손 떨림, 흐림 | 체력이 낮으면 체스판이 흔들리고, 잘못 두거나 흐려 보임 | `send`, `recv`, 주변 픽셀 평균 |
+| 마우스 | 클릭으로 기물을 고르고 두기, 메뉴와 로비 버튼 누르기 | `select`, `mousemask`, `getmouse` |
+| 카운터 | 펀치를 피한 다음 박에 막을 수 없는 반격 | `clock_gettime`, `send`, `recv` |
+| 판정 범위 축소 | 정신력이 낮으면 Perfect, Good 범위가 최대 절반으로 | `clock_gettime` |
+| 서든데스 | 체스가 무승부면 피해 3배 복싱으로 승부 | `alarm(0)`, `send`, `recv` |
+| 오디오 | 라운드 음악과 효과음 9종, 소리 박자 맞추기 | pthread, mutex, ALSA |
+| 재연결 | 끊기면 60초 동안 기다리고, 게임을 다시 켜도 이어 하기 | `alarm`, `flock`, `kill` |
+| 로비 | 둘 다 READY를 누르면 시작, 서버를 켜 둔 채 다음 판 | `socket`, `accept`, `select` |
+
+| 체스 | 체력이 낮을 때의 체스 | 복싱 |
+|---|---|---|
+| ![체스](screenshots/chess.png) | ![체력이 낮을 때의 체스](screenshots/chess_low_hp.png) | ![복싱](screenshots/boxing_defend.png) |
+
 ## 빌드와 실행
 
 Ubuntu 24.04, 256색을 지원하는 터미널(`TERM=xterm-256color`), 터미널 크기 100×30칸 이상이 필요합니다.
 
 ```bash
-sudo apt install build-essential libncurses-dev libasound2-dev
+sudo apt install git build-essential libncurses-dev libasound2-dev
 ```
 
 ```bash
+git clone https://github.com/dogkim/chessboxing.git
+cd chessboxing
 make
 ```
 
@@ -65,7 +88,7 @@ make
 
 복싱 키는 영어 입력 상태에서 누릅니다. 한글 입력이면 화면에 `ENG KEYS`가 뜹니다.
 
-## 기능
+## 기능 자세히
 
 ### 대전 흐름
 
